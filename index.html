@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron House Gym — Strength &amp; Fitness | DHA Phase 5, Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--panel:#16161a;--lime:#c8f31d;--white:#f5f5f2;--muted:#9a9aa2;--line:#26262c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+html{overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Archivo Black',sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;text-transform:uppercase}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--lime);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:.25s;cursor:pointer;border:1px solid transparent}
+.btn-lime{background:var(--lime);color:#0d0d0f}
+.btn-lime:hover{background:#fff;transform:translateY(-2px)}
+.btn-ghost{border-color:#3a3a42;color:#fff}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+header{position:sticky;top:0;z-index:50;background:rgba(13,13,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;background:var(--lime);color:#0d0d0f;display:grid;place-items:center;font-family:'Archivo Black',sans-serif;font-size:18px}
+.logo-txt{font-family:'Archivo Black',sans-serif;font-size:18px;letter-spacing:.02em}
+.nav-links{display:flex;gap:30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.nav-links a{color:#b9b9c0;transition:.2s}
+.nav-links a:hover{color:var(--lime)}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0}
+.mobile-menu{display:none;position:fixed;inset:74px 0 0;background:var(--bg);z-index:49;padding:28px 24px;flex-direction:column}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:18px 0;border-bottom:1px solid var(--line);font-family:'Archivo Black',sans-serif;font-size:22px;text-transform:uppercase}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80&auto=format&fit=crop') center/cover no-repeat;filter:grayscale(.35) contrast(1.05)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,15,.55) 0%,rgba(13,13,15,.35) 40%,rgba(13,13,15,.96) 100%)}
+.hero-inner{position:relative;z-index:2;padding:120px 0 70px;width:100%}
+.hero h1{font-size:clamp(48px,9vw,110px);margin:16px 0 22px}
+.hero h1 span{color:var(--lime)}
+.hero p{max-width:520px;color:#c9c9cf;font-size:17px;margin-bottom:34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.hero-strip div{background:var(--bg);padding:22px 20px}
+.hero-strip strong{display:block;font-family:'Archivo Black',sans-serif;font-size:30px;color:var(--lime)}
+.hero-strip span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+section{padding:100px 0}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(34px,5vw,58px);margin:14px 0 16px}
+.sec-head p{color:var(--muted);font-size:16px}
+.programs{background:var(--panel)}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prog{border:1px solid var(--line);padding:34px 28px;transition:.3s;position:relative;overflow:hidden}
+.prog:hover{border-color:var(--lime);transform:translateY(-5px)}
+.prog-ico{width:42px;height:42px;color:var(--lime);margin-bottom:22px}
+.prog h3{font-size:22px;margin-bottom:10px}
+.prog p{font-size:14px;color:var(--muted);margin-bottom:20px}
+.prog .price{font-family:'Archivo Black',sans-serif;font-size:22px;color:#fff}
+.prog .price small{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img img{aspect-ratio:4/5;object-fit:cover;filter:grayscale(.2)}
+.about h2{font-size:clamp(32px,4vw,50px);margin:14px 0 20px}
+.about p{color:var(--muted);margin-bottom:16px}
+.about-list{list-style:none;margin-top:24px;display:grid;gap:12px}
+.about-list li{display:flex;gap:12px;font-size:15px}
+.about-list svg{flex:none;width:18px;height:18px;color:var(--lime);margin-top:3px}
+.gallery{background:var(--panel)}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal-grid figure{overflow:hidden;position:relative}
+.gal-grid img{aspect-ratio:4/3;object-fit:cover;transition:.6s;filter:grayscale(.25)}
+.gal-grid figure:hover img{transform:scale(1.07);filter:none}
+.gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(13,13,15,.9));font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tst{border:1px solid var(--line);padding:32px 28px;transition:.3s}
+.tst:hover{border-color:var(--lime);transform:translateY(-4px)}
+.stars{display:flex;gap:3px;color:var(--lime);margin-bottom:16px}
+.stars svg{width:15px;height:15px}
+.tst p{font-size:15px;color:#c9c9cf;margin-bottom:20px}
+.tst-who{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;background:var(--lime);color:#0d0d0f;display:grid;place-items:center;font-family:'Archivo Black',sans-serif;font-size:16px}
+.tst-who strong{display:block;font-size:14px}
+.tst-who span{font-size:12px;color:var(--muted)}
+.faq{background:var(--panel)}
+.faq-list{max-width:820px;margin:0 auto;border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:24px 0;font-family:'Archivo Black',sans-serif;font-size:18px;text-transform:uppercase;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#fff}
+.faq-q svg{flex:none;width:18px;height:18px;transition:.3s;color:var(--lime)}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:.35s;color:var(--muted);font-size:15px}
+.faq-item.open .faq-a{max-height:220px;padding-bottom:24px}
+.booking{background:var(--lime);color:#0d0d0f}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.booking .eyebrow{color:#0d0d0f}
+.booking h2{font-size:clamp(32px,4vw,52px);margin:14px 0 18px}
+.booking p{color:#2a2a2a;margin-bottom:26px}
+.booking-info{display:grid;gap:16px}
+.bi{display:flex;gap:14px;align-items:flex-start}
+.bi svg{width:20px;height:20px;flex:none;margin-top:3px}
+.bi strong{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.bi span{font-size:14px;color:#2a2a2a}
+form{background:#0d0d0f;color:#fff;padding:36px}
+form h3{font-size:22px;margin-bottom:6px}
+form .hint{font-size:12px;color:var(--muted);margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--panel);font-family:inherit;font-size:14px;color:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--lime)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .btn{width:100%;justify-content:center;margin-top:8px}
+.booking form p{color:#5a5a5a}
+.form-note{font-size:12px;color:#5a5a5a;margin-top:12px;text-align:center}
+footer{background:#08080a;color:var(--muted);padding:56px 0 30px;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:36px}
+footer h4{color:#fff;font-family:'Archivo Black',sans-serif;font-size:16px;text-transform:uppercase;margin-bottom:16px}
+.foot-links{display:grid;gap:10px}
+.foot-links a:hover{color:var(--lime)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px}
+.demo-badge{display:inline-block;padding:4px 10px;border:1px solid var(--lime);color:var(--lime);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+.nav-links,.nav-cta .btn{display:none}
+.burger{display:block}
+.hero{min-height:80vh}
+.prog-grid,.tst-grid,.gal-grid{grid-template-columns:1fr}
+.about,.booking-grid{grid-template-columns:1fr;gap:40px}
+.hero-strip{grid-template-columns:1fr 1fr}
+section{padding:64px 0}
+.foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="logo-mark">IH</span><span class="logo-txt">Iron House Gym</span></a>
+    <nav class="nav-links">
+      <a href="#programs">Programs</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#join" class="btn btn-lime">Join Now</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#programs">Programs</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#join">Join Now</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">DHA Phase 5 · Karachi</span>
+    <h1>Train hard.<br><span>Get stronger.</span></h1>
+    <p>Certified coaches, serious equipment and a community that shows up. Whether your goal is muscle gain, fat loss or total body strength — we build the plan around you.</p>
+    <div class="hero-actions">
+      <a href="#join" class="btn btn-lime">Start Your Membership</a>
+      <a href="#programs" class="btn btn-ghost">View Programs</a>
+    </div>
+    <div class="hero-strip">
+      <div><strong>4.7K</strong><span>Community</span></div>
+      <div><strong>12+</strong><span>Certified coaches</span></div>
+      <div><strong>6AM–11PM</strong><span>Open daily</span></div>
+      <div><strong>4.9</strong><span>Member rating</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Programs</span>
+      <h2>Built for every goal</h2>
+      <p>Structured training programs with coach-led sessions, progress tracking and nutrition guidance.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog reveal">
+        <svg class="prog-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg>
+        <h3>Strength &amp; Muscle</h3>
+        <p>Progressive overload training with free weights, machines and a coach-designed split.</p>
+        <div class="price">PKR 6,000 <small>/ month</small></div>
+      </div>
+      <div class="prog reveal">
+        <svg class="prog-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10Z"/></svg>
+        <h3>Fat Loss &amp; Conditioning</h3>
+        <p>HIIT, cardio circuits and weekly body-composition checks to keep you on track.</p>
+        <div class="price">PKR 5,500 <small>/ month</small></div>
+      </div>
+      <div class="prog reveal">
+        <svg class="prog-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Personal Training</h3>
+        <p>One-on-one sessions with a dedicated coach, custom plan and diet consultation.</p>
+        <div class="price">PKR 15,000 <small>/ month</small></div>
+      </div>
+      <div class="prog reveal">
+        <svg class="prog-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9"/></svg>
+        <h3>CrossFit &amp; Functional</h3>
+        <p>Group WODs, kettlebell work, sled pushes and mobility sessions for all levels.</p>
+        <div class="price">PKR 7,000 <small>/ month</small></div>
+      </div>
+      <div class="prog reveal">
+        <svg class="prog-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20c4-1 6-4 6-8s2-7 6-8"/><path d="M14 4c2 2 3 5 3 8"/></svg>
+        <h3>Ladies' Timings</h3>
+        <p>Dedicated women-only hours with female coaches and a private training area.</p>
+        <div class="price">PKR 5,000 <small>/ month</small></div>
+      </div>
+      <div class="prog reveal">
+        <svg class="prog-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg>
+        <h3>Day Pass</h3>
+        <p>Try the full facility for a day — gym floor, cardio and one group class included.</p>
+        <div class="price">PKR 1,000 <small>/ day</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about-img reveal"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=80&auto=format&fit=crop" alt="Gym floor"></div>
+    <div class="reveal">
+      <span class="eyebrow">About Iron House Gym</span>
+      <h2>More than a gym — a training culture</h2>
+      <p>Iron House Gym is a full-service fitness facility in DHA Phase 5 with modern strength machines, free weights, cardio and a dedicated functional zone. Our coaches are certified and genuinely invested in your progress.</p>
+      <p>We keep our floor clean, our equipment maintained and our community welcoming — whether you're a first-timer or a seasoned lifter.</p>
+      <ul class="about-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Certified, experienced coaches</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Modern strength &amp; cardio equipment</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Ladies' timings &amp; private area</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Diet &amp; progress consultation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>Inside the facility</h2>
+      <p>Take a look at the floor, the equipment and the energy.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80&auto=format&fit=crop" alt="Weights area"><figcaption>Free weights zone</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200&q=80&auto=format&fit=crop" alt="Gym interior"><figcaption>Strength floor</figcaption></figure>
+      <figure class="reveal"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=80&auto=format&fit=crop" alt="Dumbbell rack"><figcaption>Dumbbell rack</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Member Reviews</span>
+      <h2>What our members say</h2>
+    </div>
+    <div class="tst-grid">
+      <div class="tst reveal">
+        <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg></div>
+        <p>"The coaches actually correct your form and track your progress. Lost 9kg in three months — best decision I made."</p>
+        <div class="tst-who"><span class="avatar">B</span><div><strong>Bilal A.</strong><span>Member · 1 year</span></div></div>
+      </div>
+      <div class="tst reveal">
+        <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg></div>
+        <p>"Ladies' timings are a blessing — clean, private and the female coach is excellent. Highly recommended."</p>
+        <div class="tst-who"><span class="avatar">M</span><div><strong>Maryam S.</strong><span>Member · 6 months</span></div></div>
+      </div>
+      <div class="tst reveal">
+        <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg></div>
+        <p>"Great equipment, friendly staff and a proper community vibe. The functional zone is my favourite part."</p>
+        <div class="tst-who"><span class="avatar">U</span><div><strong>Usman T.</strong><span>Member · 2 years</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Do you have a trial or day pass?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Yes — a day pass gives you full access to the gym floor, cardio and one group class. It's a great way to see the facility before joining.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Are there ladies' timings?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Yes. We offer dedicated women-only hours with female coaches and a private training area.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you provide a diet plan?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Personal training and strength packages include a basic nutrition consultation and a plan tailored to your goal.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What are your opening hours?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>We are open daily from 6:00 AM to 11:00 PM, with ladies' timings in the afternoon.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="join">
+  <div class="wrap booking-grid">
+    <div class="reveal">
+      <span class="eyebrow">Join Iron House Gym</span>
+      <h2>Start your membership</h2>
+      <p>Fill in your details and our team will get back to you with membership options and a free orientation session.</p>
+      <div class="booking-info">
+        <div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg><div><strong>Location</strong><span>DHA Phase 5, Karachi</span></div></div>
+        <div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Timings</strong><span>Open daily · 6:00 AM – 11:00 PM</span></div></div>
+        <div class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg><div><strong>Contact</strong><span>Contact details are available in the private client sheet.</span></div></div>
+      </div>
+    </div>
+    <form class="reveal" id="joinForm">
+      <h3>Membership enquiry</h3>
+      <p class="hint">Demo form — no data is sent or stored.</p>
+      <div class="form-row">
+        <div class="field"><label>Full name</label><input type="text" placeholder="Your name"></div>
+        <div class="field"><label>Phone</label><input type="tel" placeholder="03XX XXXXXXX"></div>
+      </div>
+      <div class="field"><label>Program</label>
+        <select><option>Strength &amp; Muscle</option><option>Fat Loss &amp; Conditioning</option><option>Personal Training</option><option>CrossFit &amp; Functional</option><option>Ladies' Timings</option><option>Day Pass</option></select>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Preferred start</label><input type="date"></div>
+        <div class="field"><label>Experience</label><select><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+      </div>
+      <div class="field"><label>Goal</label><textarea rows="3" placeholder="Tell us your fitness goal"></textarea></div>
+      <button type="submit" class="btn btn-lime">Send Enquiry</button>
+      <p class="form-note" id="formNote">We'll contact you with membership details.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Iron House Gym</h4>
+        <p>A full-service fitness facility in DHA Phase 5, Karachi — strength, conditioning, personal training and ladies' timings.</p>
+        <p style="margin-top:16px"><span class="demo-badge">Demo website</span></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <div class="foot-links"><a href="#programs">Programs</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <div class="foot-links"><span>DHA Phase 5, Karachi</span><span>Open daily · 6 AM – 11 PM</span><span>Contact details in private client sheet</span></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Iron House Gym. Demo concept.</span>
+      <span>Designed as a website demo.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>mm.classList.toggle('open'));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>q.parentElement.classList.toggle('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('joinForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formNote').textContent='Demo only — this form does not send data.';});
+</script>
+</body>
+</html>
